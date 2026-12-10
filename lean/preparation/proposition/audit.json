@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count at n = 1 still has five cells. No zero-row count appears in any lag or on the left side.",
+      "clause": "array-domain",
+      "conclusion": "The initial universe contains each array exactly once and the subsequent filters determine which arrays contribute to the cardinality.",
+      "definitions": "Fin n and Fin 5 implement the zero-based row and column bounds. Fin 3 has exactly the labels 0, 1 and 2.",
+      "dependencies": "The enumeration uses the Mathlib finite function space and finite product types, then takes the cardinality of the filter.",
+      "hypotheses": "The width is five and the colour palette has size three. Positivity in the source is enforced for every count used by the shifted recurrence.",
+      "nonvacuity": "For any positive n there are assignments to every cell. At n = 1 the row 0, 0, 1, 0, 1 also passes both filters.",
+      "quantifiers": "For each positive row count n, the filter ranges over every function from the finite set of cells to the three possible labels.",
+      "scope_and_credit": "The shape and palette are in the NAME of Hardin’s OEIS A229583. The Lean universe models that fixed-width OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last horizontal pair joins columns three and four, and column four has no outgoing horizontal bond in this enumeration.",
+      "clause": "horizontal-bonds",
+      "conclusion": "Each horizontal pair of consecutive columns occurs once per row. Its direction in the pair fixes an enumeration of the undirected bond.",
+      "definitions": "The ordered pair (j.castSucc, j.succ) keeps the same index first and increments it second. Defect evaluation uses the same row at both ends.",
+      "dependencies": "hardin229583Defects handles the first row. hardin229583TailDefects adds the horizontal count of each subsequent row.",
+      "hypotheses": "Both endpoints must belong to the same valid row, with the next column still below five.",
+      "nonvacuity": "Even a one-row strip has four horizontal bonds. The first pair is a defect when the first two cells have equal labels.",
+      "quantifiers": "Every row contributes its horizontal bonds. For each such row the column parameter j takes precisely the values zero through three.",
+      "scope_and_credit": "Hardin’s NAME specifies horizontal connections. The fixed #30580 dossier spells out these zero-based endpoint coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-row strip contributes zero interrow bonds. The last row has no successor, and there is no wraparound at any edge.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "The recursive count includes precisely the upper-right to lower-left bonds between consecutive rows alongside the same-row bonds already specified.",
+      "definitions": "The first endpoint is in the earlier row at column j + 1 and the second is in the next row at column j. The row recursion passes these rows in that order.",
+      "dependencies": "hardin229583TailDefects evaluates the antidiagonal filter on successive rows r and t, then recurses from t through the remaining rows.",
+      "hypotheses": "The earlier row has a successor within the array and both columns are between zero and four inclusive.",
+      "nonvacuity": "At n = 2 there are four interrow bonds, including the bond from cell (0,1) to cell (1,0).",
+      "quantifiers": "Every pair of consecutive rows contributes one bond per j from zero through three, provided both rows exist.",
+      "scope_and_credit": "Hardin’s OEIS NAME specifies antidiagonal bonds. The fixed #30580 dossier gives their orientation, and the first three-row array in the OEIS EXAMPLE has one defect with these endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two distinct bonds sharing a cell still contribute separately if their endpoints agree. Missing bonds are never tested.",
+      "clause": "monochromatic-defect",
+      "conclusion": "The defect contribution of each eligible pair is one for equal colours and zero for distinct colours.",
+      "definitions": "Equality in Fin 3 is the test for a same-colour bond. The filter cardinality counts exactly the bonds satisfying that test.",
+      "dependencies": "The test reads ordered column-pair projections in the two row functions. For horizontal bonds both functions are the same row.",
+      "hypotheses": "The edge finset is one of the two prescribed bond sets and the row arguments supply the colours of its two endpoints.",
+      "nonvacuity": "The pair of labels 0 and 0 is accepted and the pair 0 and 1 is rejected by the equality test.",
+      "quantifiers": "Each eligible bond in the row or pair of rows is tested separately by comparing its two endpoint labels.",
+      "scope_and_credit": "This is the monochromatic interpretation of a mistake in Hardin’s NAME, explicitly stated in the fixed TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one row only its four horizontal bonds contribute. For more rows each next row brings its own horizontal and incoming antidiagonal contributions.",
+      "clause": "exactly-one",
+      "conclusion": "The accepted set contains arrays with one defect and excludes arrays with zero or two or more defects.",
+      "definitions": "List.ofFn lists the rows in index order. The total is the sum of all same-row and successive-row defect contributions.",
+      "dependencies": "The conjunction in hardin229583Count uses hardin229583Defects and hardin229583Normal before taking Finset.card.",
+      "hypotheses": "The array must have exactly one monochromatic bond in total and must satisfy the row-major introduction rule.",
+      "nonvacuity": "The one-row array 0, 0, 1, 0, 1 has just one equal adjacent pair and introduces its two used colours in the required order.",
+      "quantifiers": "Each array in the finite universe is checked against an equality to one for its global defect count before the arrays are counted.",
+      "scope_and_credit": "The exact-one budget appears directly in Hardin’s entry name and is part of the registered width-five count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no predecessor the first cell must have label zero. A witness q for a later cell can lie in an earlier row.",
+      "clause": "row-major-normalization",
+      "conclusion": "First occurrences are ordered 0, 1, 2 whenever present. A label may be absent as long as each used label has all smaller labels before it.",
+      "definitions": "finProdFinEquiv ranks (i,j) by 5 i + j. Strict comparison of these ranks orders cells left to right within each row and then from top row to bottom row.",
+      "dependencies": "The finite product ranking supplies the strict predecessor relation and the decidable finite predicate permits filtering all arrays.",
+      "hypotheses": "The condition is triggered only by a smaller label than the one actually assigned to the current cell.",
+      "nonvacuity": "A row beginning 0, 0, 1 and using only zero and one satisfies the ordering. A first cell with label one fails.",
+      "quantifiers": "For every cell p and every colour c strictly smaller than its label, there must exist an earlier cell q with label c.",
+      "scope_and_credit": "Hardin specifies row-major 0..2 introduction. The #30580 dossier gives the predecessor formulation and explicitly allows unused colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the left side has index five and the right side uses indices four, three, two and one.",
+      "clause": "recurrence-domain",
+      "conclusion": "The natural shift encodes precisely the registered domain of the recurrence, including its first valid positive index.",
+      "definitions": "The OEIS offset starts the count at one. The largest lag is four, so the fourth predecessor has index t + 1.",
+      "dependencies": "The offset and four lags give the earliest evaluable index. The fixed #30580 dossier registers validity over the entire resulting range. Lean encodes that range with a natural shift.",
+      "hypotheses": "The recurrence applies when all four predecessor indices lie in the positive index range. Issue #30580 registers n at least five explicitly.",
+      "nonvacuity": "The index t = 0 is a valid input. The domain extends to every larger natural t with no additional premise.",
+      "quantifiers": "Each natural t gives exactly one integer row count n = t + 5, and every integer n at least five has exactly this representation.",
+      "scope_and_credit": "The first FORMULA line is undated and gives no bound. The offset and fixed TrureTuring issue #30580 establish the stated reading of the domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the four right-hand arguments are a(4), a(3), a(2), a(1). The intermediate subtractions are ordinary integer subtraction.",
+      "clause": "signed-recurrence",
+      "conclusion": "The required equality uses coefficients 30, negative 261, positive 540 and negative 324 in lag order. The pinned theorem establishes that equality for its count. The candidate transports the equality to the frozen count, subject to proof CI.",
+      "definitions": "The symbol a denotes the literal normalized exact-one count. The shifted indices t + 4 through t + 1 are n minus one through n minus four.",
+      "dependencies": "The frozen target uses Mathlib and its literal count. The optional proof separately identifies it with the upstream count and invokes the pinned theorem.",
+      "hypotheses": "All five counts use the same fixed-width graph and colour rules. Their values are cast from natural cardinalities to integers.",
+      "nonvacuity": "The domain contains n = 5 and the source lists the first four defined counts. The claim covers the subsequent counts at all lengths.",
+      "quantifiers": "The equality is required for every natural t, so it holds at each row count from five onward if the target is proved.",
+      "scope_and_credit": "The equality is labelled empirical in Hardin’s OEIS entry. The fixed TrureTuring result establishes the full width-five recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6a630c392eece4d2dcb1e65a1c4cad7f83ce776f72b2538c05fe6f67f6ca782",
+  "repository": "lean4human/L4H-20261210-123329-E235-hardin-a229583-width-five-one-defect-recurrence",
+  "reviewer_operation": "site-review-yTg_0z45PzCBu998V5tgqW9DfSiiI3pXEZXJK_6AZrI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A229583 NAME, OFFSET and FORMULA first line, together with the fixed issue #30580 dossier, specify the entire width-five claim. The eight clauses cover the array universe, each bond direction, colour equality on endpoints, the exact defect budget, row-major normalization, the shifted domain and all signed terms. The neighbouring widths and the separately credited generating function do not enlarge this registered claim.",
+  "source_digest": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb",
+  "target_id": "proposition"
+}

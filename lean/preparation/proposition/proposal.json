@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, colour the cells $(i,j)$ of an $n\\times 5$ array with colours in $\\{0,1,2\\}$, using $0\\le i<n$ and $0\\le j<5$.",
+      "id": "array-domain",
+      "lean_fragment": "Finset.univ.filter fun a : Fin n × Fin 5 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join $(i,j)$ to $(i,j+1)$ when $j+1<5$",
+      "id": "horizontal-bonds",
+      "lean_fragment": "Finset.univ.image fun j : Fin 4 => (j.castSucc, j.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "join $(i,j+1)$ to $(i+1,j)$ when $i+1<n$ and $j+1<5$. These are all the bonds.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "Finset.univ.image fun j : Fin 4 => (j.succ, j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond is a defect if its endpoints have the same colour.",
+      "id": "monochromatic-defect",
+      "lean_fragment": "(edges.filter fun e => r e.1 = t e.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the arrays with exactly one defect",
+      "id": "exactly-one",
+      "lean_fragment": "hardin229583Defects (List.ofFn fun i j => a (i, j)) = 1 ∧ hardin229583Normal a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "colours are introduced in order $0,1,2$ as the cells are read left to right and then top to bottom. Thus every occurrence of a colour $c$ must be preceded by an occurrence of each colour smaller than $c$. Unused colours are allowed.",
+      "id": "row-major-normalization",
+      "lean_fragment": "∀ (p : Fin n × Fin 5) (c : Fin 3), c < a p →\n    ∃ q : Fin n × Fin 5, finProdFinEquiv q < finProdFinEquiv p ∧ a q = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$. The width is fixed at five. The integer equality starts at $n=5$, the first index for which all four predecessors are defined.",
+      "id": "recurrence-domain",
+      "lean_fragment": "∀ t : ℕ, (hardin229583Count (t + 5) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=30a(n-1)-261a(n-2)+540a(n-3)-324a(n-4).$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "(hardin229583Count (t + 5) : ℤ) =\n    30 * (hardin229583Count (t + 4) : ℤ) - 261 * (hardin229583Count (t + 3) : ℤ) +\n      540 * (hardin229583Count (t + 2) : ℤ) - 324 * (hardin229583Count (t + 1) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d53ba0824ccc1048174b651496d572eba611c7de",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the row-major normalized count of the arrays themselves and asks for the signed integer recurrence at every row count from five onward.",
+      "credit": "R. H. Hardin is the OEIS entry author. The first formula is undated. TrureTuring registered its starting index and proved the width-five claim in HardinA229583Strip.result.",
+      "motivation": "The first FORMULA line of OEIS A229583 records an empirical recurrence for one-defect three-colour strips of width five.",
+      "statement": "For each positive integer $n$, colour the cells $(i,j)$ of an $n\\times 5$ array with colours in $\\{0,1,2\\}$, using $0\\le i<n$ and $0\\le j<5$. Join $(i,j)$ to $(i,j+1)$ when $j+1<5$, and join $(i,j+1)$ to $(i+1,j)$ when $i+1<n$ and $j+1<5$. These are all the bonds. A bond is a defect if its endpoints have the same colour.\n\nLet $a(n)$ count the arrays with exactly one defect in which colours are introduced in order $0,1,2$ as the cells are read left to right and then top to bottom. Thus every occurrence of a colour $c$ must be preceded by an occurrence of each colour smaller than $c$. Unused colours are allowed.\n\nThe empirical recurrence in A229583 asserts that for every integer $n\\ge 5$,\n$$a(n)=30a(n-1)-261a(n-2)+540a(n-3)-324a(n-4).$$",
+      "title": "The OEIS A229583 recurrence for one-defect width-5 three-colour strips"
+    },
+    "zh": {
+      "contribution": "目标直接计数按行优先规范化的阵列，并对从五行起的每个行数断言同一个带符号的整数递推等式。",
+      "credit": "OEIS 条目署名 R. H. Hardin，递推首行无单独日期。TrureTuring 的固定题档登记递推起点，对应的 HardinA229583Strip.result 证明了宽五命题。",
+      "motivation": "OEIS A229583 的 FORMULA 首行给出宽五、恰有一处缺陷的三染色阵列计数的经验递推。",
+      "statement": "对每个正整数 $n$，给 $n\\times 5$ 阵列的格子 $(i,j)$ 染上 $\\{0,1,2\\}$ 中的一种颜色，其中 $0\\le i<n$、$0\\le j<5$。当 $j+1<5$ 时连接 $(i,j)$ 与 $(i,j+1)$。当 $i+1<n$ 且 $j+1<5$ 时连接 $(i,j+1)$ 与 $(i+1,j)$。只计这些连边。若一条边的两个端点同色，则该边记为一处缺陷。\n\n令 $a(n)$ 为恰有一处缺陷且按行优先顺序引入颜色的阵列数。逐行从上到下、每行从左到右读格子。每次读到颜色 $c$ 时，必须已读到所有比 $c$ 小的颜色。允许某些颜色不出现。\n\nA229583 的经验递推断言，对每个整数 $n\\ge 5$，\n$$a(n)=30a(n-1)-261a(n-2)+540a(n-3)-324a(n-4).$$",
+      "title": "OEIS A229583：宽 5 条带上恰有一处缺陷的三染色计数递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123329-E235-hardin-a229583-width-five-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first strip length is one. The first recurrence instance is five and uses lengths four through one. Edges stay within the rectangle.",
+    "correspondence": {
+      "conclusion": "For each row count at least five the literal count equals the stated four-predecessor linear combination, with all arithmetic in the integers.",
+      "correspondence": "The row count n is t + 5. The target count at t + 4, t + 3, t + 2 and t + 1 therefore supplies each required predecessor in order.",
+      "definitions": "The target enumerates finite arrays, counts horizontal and upper-right to lower-left monochromatic bonds, and normalizes colour introductions using row-major rank.",
+      "hypotheses": "There are five columns and three available labels. Exactly one bond is monochromatic and every smaller label precedes each occurrence of a larger one.",
+      "reviewer": "site-review-yTg_0z45PzCBu998V5tgqW9DfSiiI3pXEZXJK_6AZrI",
+      "scope": "The source is the first FORMULA line of A229583 and the width-five part of issue #30580. Other widths, the generating function and recurrence minimality are distinct from this target.",
+      "source_statement": "OEIS A229583 NAME specifies the arrays and exact defect count. OFFSET starts the sequence at one, and FORMULA first line gives the empirical equality."
+    },
+    "dependencies": "The frozen target uses Mathlib with its own array predicate. The separate candidate solution applies the pinned TrureTuring statement after a count comparison.",
+    "domains": "Rows are indexed below n, columns below five, and colours below three. Counts are natural cardinalities and the recurrence is in the integers.",
+    "nonvacuity": "The first recurrence instance has t equal to zero. A single row 0, 0, 1, 0, 1 satisfies the exact-one and row-major predicates.",
+    "preparer": "site-publication-d53ba0824ccc1048174b651496d572eba611c7de",
+    "reviewer": "site-review-yTg_0z45PzCBu998V5tgqW9DfSiiI3pXEZXJK_6AZrI",
+    "source_sha256": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb",
+    "target_digest": "5eba8d82deb13b76205970dcdfb41efe60964a9cb66c066db7075a52478dcf23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229583, first line of FORMULA. The sequence name defines the arrays and OFFSET gives 1,1. The fixed TrureTuring source note identifies OEIS revision 9. The formula line gives no lower bound, and the offset yields n ≥ 5.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited on OEIS A229583, whose first FORMULA line records the recurrence as empirical. The fixed TrureTuring theorem HardinA229583Strip.result proves it for the literal normalized array count at every n ≥ 5.",
+    "revision": "d53ba0824ccc1048174b651496d572eba611c7de",
+    "sha256": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb"
+  },
+  "source_digest": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb",
+  "sources": {
+    "README.md": {
+      "sha256": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The ordered column pairs give the endpoints within one row or in two successive rows.\ndef hardin229583Horizontal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.castSucc, j.succ)\n\ndef hardin229583Antidiagonal : Finset (Fin 5 × Fin 5) :=\n  Finset.univ.image fun j : Fin 4 => (j.succ, j.castSucc)\n\ndef hardin229583BondDefects (edges : Finset (Fin 5 × Fin 5))\n    (r t : Fin 5 → Fin 3) : ℕ :=\n  (edges.filter fun e => r e.1 = t e.2).card\n\n-- With r already counted, each next row contributes cross-row and in-row defects.\ndef hardin229583TailDefects : (Fin 5 → Fin 3) → List (Fin 5 → Fin 3) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardin229583BondDefects hardin229583Antidiagonal r t +\n        hardin229583BondDefects hardin229583Horizontal t t +\n        hardin229583TailDefects t ts\n\ndef hardin229583Defects : List (Fin 5 → Fin 3) → ℕ\n  | [] => 0\n  | r :: rs =>\n      hardin229583BondDefects hardin229583Horizontal r r + hardin229583TailDefects r rs\n\n-- finProdFinEquiv ranks the cell (i, j) by 5 * i + j.\ndef hardin229583Normal {n : ℕ} (a : Fin n × Fin 5 → Fin 3) : Prop :=\n  ∀ (p : Fin n × Fin 5) (c : Fin 3), c < a p →\n    ∃ q : Fin n × Fin 5, finProdFinEquiv q < finProdFinEquiv p ∧ a q = c\n\nprivate instance hardin229583DecidableNormal {n : ℕ} (a : Fin n × Fin 5 → Fin 3) :\n    Decidable (hardin229583Normal a) := by\n  unfold hardin229583Normal\n  infer_instance\n\ndef hardin229583Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun a : Fin n × Fin 5 → Fin 3 =>\n    hardin229583Defects (List.ofFn fun i j => a (i, j)) = 1 ∧ hardin229583Normal a).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (hardin229583Count (t + 5) : ℤ) =\n    30 * (hardin229583Count (t + 4) : ℤ) - 261 * (hardin229583Count (t + 3) : ℤ) +\n      540 * (hardin229583Count (t + 2) : ℤ) - 324 * (hardin229583Count (t + 1) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "5eba8d82deb13b76205970dcdfb41efe60964a9cb66c066db7075a52478dcf23"
+  },
+  "target_id": "proposition"
+}
