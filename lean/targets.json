@@ -24,6 +24,30 @@
           "value": "给定前四项，这条四阶递推便确定任意行数的条带染色计数。它把 OEIS 条目里的经验规律确立为对所定义阵列计数成立的恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The first strip length is one. The first recurrence instance is five and uses lengths four through one. Edges stay within the rectangle.",
+        "correspondence": {
+          "conclusion": "For each row count at least five the literal count equals the stated four-predecessor linear combination, with all arithmetic in the integers.",
+          "correspondence": "The row count n is t + 5. The target count at t + 4, t + 3, t + 2 and t + 1 therefore supplies each required predecessor in order.",
+          "definitions": "The target enumerates finite arrays, counts horizontal and upper-right to lower-left monochromatic bonds, and normalizes colour introductions using row-major rank.",
+          "hypotheses": "There are five columns and three available labels. Exactly one bond is monochromatic and every smaller label precedes each occurrence of a larger one.",
+          "reviewer": "site-review-yTg_0z45PzCBu998V5tgqW9DfSiiI3pXEZXJK_6AZrI",
+          "scope": "The source is the first FORMULA line of A229583 and the width-five part of issue #30580. Other widths, the generating function and recurrence minimality are distinct from this target.",
+          "source_statement": "OEIS A229583 NAME specifies the arrays and exact defect count. OFFSET starts the sequence at one, and FORMULA first line gives the empirical equality."
+        },
+        "dependencies": "The frozen target uses Mathlib with its own array predicate. The separate candidate solution applies the pinned TrureTuring statement after a count comparison.",
+        "domains": "Rows are indexed below n, columns below five, and colours below three. Counts are natural cardinalities and the recurrence is in the integers.",
+        "evidence": {
+          "audit_sha256": "31440bf000ab07979a38af917679739c69251081efdcb9442fb41f234b0f18bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6a630c392eece4d2dcb1e65a1c4cad7f83ce776f72b2538c05fe6f67f6ca782"
+        },
+        "nonvacuity": "The first recurrence instance has t equal to zero. A single row 0, 0, 1, 0, 1 satisfies the exact-one and row-major predicates.",
+        "preparer": "site-publication-d53ba0824ccc1048174b651496d572eba611c7de",
+        "reviewer": "site-review-yTg_0z45PzCBu998V5tgqW9DfSiiI3pXEZXJK_6AZrI",
+        "source_sha256": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb",
+        "target_digest": "5eba8d82deb13b76205970dcdfb41efe60964a9cb66c066db7075a52478dcf23"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "d53ba0824ccc1048174b651496d572eba611c7de",
         "sha256": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5eba8d82deb13b76205970dcdfb41efe60964a9cb66c066db7075a52478dcf23"
     }
   }
