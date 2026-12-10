@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123329-E235-hardin-a229583-width-five-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, colour the cells $(i,j)$ of an $n\\times 5$ array with colours in $\\{0,1,2\\}$, using $0\\le i<n$ and $0\\le j<5$. Join $(i,j)$ to $(i,j+1)$ when $j+1<5$, and join $(i,j+1)$ to $(i+1,j)$ when $i+1<n$ and $j+1<5$. These are all the bonds. A bond is a defect if its endpoints have the same colour.\n\nLet $a(n)$ count the arrays with exactly one defect in which colours are introduced in order $0,1,2$ as the cells are read left to right and then top to bottom. Thus every occurrence of a colour $c$ must be preceded by an occurrence of each colour smaller than $c$. Unused colours are allowed.\n\nThe empirical recurrence in A229583 asserts that for every integer $n\\ge 5$,\n$$a(n)=30a(n-1)-261a(n-2)+540a(n-3)-324a(n-4).$$",
+          "title": "The OEIS A229583 recurrence for one-defect width-5 three-colour strips",
+          "value": "A fourth-order recurrence determines the count for every strip length from the four initial counts. It turns the empirical pattern in the OEIS entry into an identity about the arrays it counts."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，给 $n\\times 5$ 阵列的格子 $(i,j)$ 染上 $\\{0,1,2\\}$ 中的一种颜色，其中 $0\\le i<n$、$0\\le j<5$。当 $j+1<5$ 时连接 $(i,j)$ 与 $(i,j+1)$。当 $i+1<n$ 且 $j+1<5$ 时连接 $(i,j+1)$ 与 $(i+1,j)$。只计这些连边。若一条边的两个端点同色，则该边记为一处缺陷。\n\n令 $a(n)$ 为恰有一处缺陷且按行优先顺序引入颜色的阵列数。逐行从上到下、每行从左到右读格子。每次读到颜色 $c$ 时，必须已读到所有比 $c$ 小的颜色。允许某些颜色不出现。\n\nA229583 的经验递推断言，对每个整数 $n\\ge 5$，\n$$a(n)=30a(n-1)-261a(n-2)+540a(n-3)-324a(n-4).$$",
+          "title": "OEIS A229583：宽 5 条带上恰有一处缺陷的三染色计数递推",
+          "value": "给定前四项，这条四阶递推便确定任意行数的条带染色计数。它把 OEIS 条目里的经验规律确立为对所定义阵列计数成立的恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229583, first line of FORMULA. The sequence name defines the arrays and OFFSET gives 1,1. The fixed TrureTuring source note identifies OEIS revision 9. The formula line gives no lower bound, and the offset yields n ≥ 5.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited on OEIS A229583, whose first FORMULA line records the recurrence as empirical. The fixed TrureTuring theorem HardinA229583Strip.result proves it for the literal normalized array count at every n ≥ 5.",
+        "revision": "d53ba0824ccc1048174b651496d572eba611c7de",
+        "sha256": "850ee6828a6689eef1e3dd7020df1649b7ecf1e7de2c93f69c5ee7570b3d7edb"
+      },
+      "state": "preparing",
+      "target_digest": "5eba8d82deb13b76205970dcdfb41efe60964a9cb66c066db7075a52478dcf23"
+    }
+  }
 }
